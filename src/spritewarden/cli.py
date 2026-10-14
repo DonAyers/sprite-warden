@@ -14,6 +14,9 @@ FAST_COMMANDS = ("hook", "check-call", "rules", "pipeline")
 
 def main(argv: list[str] | None = None) -> None:
     args = list(sys.argv[1:] if argv is None else argv)
+    if args and args[0] == 'support':
+        from .support_cli import main as support_main
+        sys.exit(support_main(args[1:]))
     if args and args[0] == 'repair-plan':
         from .repair_preflight_cli import main as repair_plan_main
         sys.exit(repair_plan_main(args[1:]))

@@ -101,6 +101,15 @@ class GalleryRequestHandler(BaseHTTPRequestHandler):
             if not isinstance(payload, dict):
                 raise ValueError('JSON object required')
             parts = urlsplit(self.path)
+            if parts.path == '/api/support' and self.command == 'POST':
+                from ..support_cli import manage
+                allowed = {'action','case_id','data','actor','expected_version'}
+                if set(payload)-allowed:raise ValueError('unknown support request fields')
+                if payload.get('action') not in {'create','posted','reply','propose','resolve','erase'}:raise ValueError('unknown support mutation')
+                try:
+                    return self._json(manage(self.data.project_root,**payload))
+                except (ValueError,TypeError,KeyError):
+                    return self._error(400,'Invalid support request: check fields, permission and current case revision')
             if parts.path == '/api/repair' and self.command == 'POST':
                 return self._json(self.data.repair(payload))
             if parts.path == '/api/decisions' and self.command == 'POST':
@@ -168,6 +177,8 @@ class GalleryRequestHandler(BaseHTTPRequestHandler):
         if not segments:
             return self._static("index.html")
         head = segments[0]
+        if head == 'support' and len(segments) == 1:
+            return self._static('support.html')
         if head == 'repair' and len(segments) == 1:
             return self._static('repair.html')
         if head == 'review' and len(segments) == 1:
@@ -186,6 +197,9 @@ class GalleryRequestHandler(BaseHTTPRequestHandler):
     def _api(self, segments: list[str], query: dict[str, str]) -> None:
         data = self.data
         name = segments[0] if segments else ""
+        if name == 'support':
+            from ..support_cli import manage
+            return self._json(manage(data.project_root,'show' if query.get('case_id') else 'list',case_id=query.get('case_id')))
         if name == 'repair':
             return self._json(data.repair_source(query.get('asset_id')))
         if name == 'revision-image':
