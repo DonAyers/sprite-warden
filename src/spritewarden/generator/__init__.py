@@ -1,4 +1,4 @@
-"""Generator drivers, provider integrations, dispatch registry, and Tipshare knowledge sharing."""
+"""Generator drivers, provider integrations, and dispatch registry."""
 
 from .base import BaseGeneratorDriver, GenerationOutput
 from .openrouter_image import OpenRouterImageDriver
@@ -6,7 +6,6 @@ from .spritefusion import SpriteFusionDriver
 from .pixellab import PixelLabDriver
 from .spritecook import SpriteCookDriver
 from .registry import DRIVER_CLASSES, available_providers, dispatch, get_driver
-from .tipshare import TipshareAdapter
 
 __all__ = [
     "BaseGeneratorDriver",
@@ -19,5 +18,4 @@ __all__ = [
     "available_providers",
     "dispatch",
     "get_driver",
-    "TipshareAdapter",
 ]

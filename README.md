@@ -79,9 +79,8 @@ warden judge-views art/bot/views --anchor art/bot/anchor.png --vision
 warden identity set bildbot --desc "one-wheel builder bot" --locomotion wheels --body-class figure \
   --size-tier 96 --feature wrench:left:#ff00ff --still south=art/bot/south.png
 
-# Register a composed sheet in the catalog; export the registry as tipshare tips (dry run)
+# Register a composed sheet in the catalog
 warden sheet frames/ --out walk.png --register --game i-require-maintenance
-warden recipes --export-tips tips.json
 
 # Local asset gallery: index the project, then browse everything on http://127.0.0.1:8737
 warden sync --project . --category characters

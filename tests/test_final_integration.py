@@ -1,9 +1,5 @@
 """Offline regression coverage for the final provenance/CLI integration."""
 
-import os
-import subprocess
-import sys
-
 import pytest
 from PIL import Image
 
@@ -48,25 +44,6 @@ def test_completed_failed_validation_remains_a_diagnostic_candidate(tmp_path, mo
     assert provenance["error"] == output.error
     assert all(not stage_readiness(output.output_files[0], stage)["ready"]
                for stage in ("still", "start_image", "views", "anim"))
-
-
-@pytest.mark.parametrize("json_mode", [False, True])
-def test_blind_export_marking_refuses_without_traceback(tmp_path, json_mode):
-    from spritewarden.learning.db import LearningDB
-
-    db_path = tmp_path / "learning.db"
-    result = subprocess.run(
-        [sys.executable, "-m", "spritewarden.cli", "recipes", "--mark-tips-exported",
-         *(["--json"] if json_mode else [])],
-        capture_output=True, text=True, encoding="utf-8",
-        env={**os.environ, "SPRITEWARDEN_LEARNING_DB": str(db_path)},
-    )
-    assert result.returncode == 1
-    text = result.stdout + result.stderr
-    assert "verified" in text
-    assert "Traceback" not in text
-    assert "Not marked exported:" in text
-    assert LearningDB(db_path).list_tip_exports() == []
 
 
 @pytest.mark.parametrize("execution", [None, "unknown", "refused", "completed"])
