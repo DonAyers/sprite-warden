@@ -96,7 +96,7 @@ def test_ported_hook_cases(tmp_path):
     ("Bash", {"command": "python tools/sprite_fusion.py --help"}),
     ("PowerShell", {"command": "warden recipes spritecook"}),
     ("Bash", {"command": "warden judge-still a.png"}),
-    ("mcp__tipshare__search", {"query": "x"}),
+    ("mcp__notes__search", {"query": "x"}),
     (PL + "list_characters", {}),
     (PL + "wait_for_jobs", {}),
     (PL + "delete_character", {"character_id": "c"}),

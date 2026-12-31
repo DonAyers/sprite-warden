@@ -59,7 +59,7 @@ Default is a preview. Applying is idempotent for identical source lines. A histo
 - Use shared plan/execute for governed operations. Keep native provider MCP workflows explicit where no Warden adapter exists.
 - Do not use `force_ungated` as artistic approval or bypass a failed contract.
 - Failed candidates are inspectable. Promotion/integration—not viewing diagnostic evidence—is the strict transition.
-- Existing project state and live Tipshare tips are not migrated merely by installing this code. Review migration and correction proposals before applying them.
+- Existing project state is not migrated merely by installing this code. Review migration proposals before applying them.
 - Back up the project and knowledge databases before deliberate migration. No migration should overwrite a current artistic choice inferred only from contradictory prose.
 
 ## Tests

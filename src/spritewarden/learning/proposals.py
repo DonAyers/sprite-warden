@@ -52,9 +52,9 @@ def _apply(db: LearningDB, proposal: Proposal) -> None:
             event = next((e for e in db.list_events(limit=100000) if e.id == event_id), None)
             create_proposal(db, Proposal(kind="change_param", target=f"doc-update:{event_id}",
                 what="Proposed contract/test/documentation update after doc review",
-                how="Review the attached diff against affected operation contracts; implement and test a bounded update before publishing a replacement tip.",
+                how="Review the attached diff against affected operation contracts; implement and test a bounded update.",
                 why="Acknowledging source drift is not permission to silently rewrite executable policy",
                 evidence={"event_id": event_id, "source_id": event.source_id if event else None,
                           "diff": event.diff_text if event else "", "automatic_application": False,
                           "evidence_state": "reviewed_source_pending_contract_verification",
-                          "proposed_targets": ["data/recipes.json", "provider serializer tests", "operation documentation", "versioned recipe tips"]}))
+                          "proposed_targets": ["data/recipes.json", "provider serializer tests", "operation documentation"]}))
